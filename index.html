@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lithium-ion Battery Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-green { text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        .glow-blue { text-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen pb-12">
+
+    <header class="border-b border-gray-800 bg-gray-900 bg-opacity-50 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-emerald-500 to-teal-400 p-2.5 rounded-xl shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-car-battery text-xl text-gray-900"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">Li-ion Battery Lab</h1>
+                    <p class="text-xs text-emerald-400 font-medium tracking-wider uppercase">Data Evaluation & Performance Dashboard</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+                <span class="px-3 py-1.5 rounded-full bg-gray-800 border border-gray-700 text-gray-300 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Repository Simulation Mode
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-8">
+        
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5 flex items-center justify-between transition-all hover:scale-[1.02]">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Nominal Capacity</p>
+                    <h3 class="text-2xl font-bold mt-1 text-white glow-blue">2.85 <span class="text-sm font-normal text-gray-400">Ah</span></h3>
+                    <p class="text-xs text-blue-400 mt-1"><i class="fa-solid fa-circle-info mr-1"></i>Standard 18650 Form Factor</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                    <i class="fa-solid fa-bolt text-lg"></i>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center justify-between transition-all hover:scale-[1.02]">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Tested Cycle Life</p>
+                    <h3 class="text-2xl font-bold mt-1 text-white glow-green">1,200+ <span class="text-sm font-normal text-gray-400">Cycles</span></h3>
+                    <p class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-arrow-trend-down mr-1"></i>To 80% Retention (EOL)</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                    <i class="fa-solid fa-arrows-spin text-lg"></i>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center justify-between transition-all hover:scale-[1.02]">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Max C-Rate Charge</p>
+                    <h3 class="text-2xl font-bold mt-1 text-white text-amber-400">2.0 <span class="text-sm font-normal text-gray-400">C</span></h3>
+                    <p class="text-xs text-amber-400 mt-1"><i class="fa-solid fa-fire-flame-curved mr-1"></i>Thermal Limit: 45°C</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-gauge-high text-lg"></i>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center justify-between transition-all hover:scale-[1.02]">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Avg Coulombic Efficiency</p>
+                    <h3 class="text-2xl font-bold mt-1 text-white text-purple-400">99.82 <span class="text-sm font-normal text-gray-400">%</span></h3>
+                    <p class="text-xs text-purple-400 mt-1"><i class="fa-solid fa-chart-line mr-1"></i>High-reproducibility metrics</p>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-lg font-semibold text-white">Capacity Fade & State of Health (SOH)</h2>
+                        <span class="text-xs font-medium px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700">Line Plot</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Tracks the loss of available Discharge Capacity over cumulative continuous charge/discharge loops.</p>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="capacityFadeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-lg font-semibold text-white">Discharge Voltage Profiles</h2>
+                        <span class="text-xs font-medium px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700">Characteristic Curves</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Cell terminal voltage vs State of Charge (SOC) profile parsed under standard C-rate discharge schedules.</p>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="voltageProfileChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-lg font-semibold text-white">Thermal Influence on Discharge Capacity</h2>
+                        <span class="text-xs font-medium px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700">Bar Evaluation</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Quantifying the impact of extreme environmental storage and testing ambient parameters on output metrics.</p>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="thermalImpactChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-white mb-2"><i class="fa-solid fa-circle-nodes text-teal-400 mr-2"></i>Dataset Core Architecture</h2>
+                    <p class="text-xs text-gray-400 mb-4">Typical variables captured dynamically during multi-channel physical cell test setups:</p>
+                    
+                    <div class="space-y-3 mt-2">
+                        <div class="p-3 rounded-xl bg-gray-800/40 border border-gray-800 flex items-start gap-3">
+                            <div class="text-emerald-400 mt-0.5"><i class="fa-regular fa-clock"></i></div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-200">Continuous Logging Step-Time</h4>
+                                <p class="text-[11px] text-gray-400">High fidelity recording at 0.1s steps during active drive cycle tracking; dynamically relaxed to save space during rest periods.</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-800/40 border border-gray-800 flex items-start gap-3">
+                            <div class="text-blue-400 mt-0.5"><i class="fa-solid fa-chart-area"></i></div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-200">Coulomb Counting Integration</h4>
+                                <p class="text-[11px] text-gray-400">Integrated Amp-Hour (Ah) and Watt-Hour (Wh) counters reset systematically prior to the execution of any charge profile initialization.</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-800/40 border border-gray-800 flex items-start gap-3">
+                            <div class="text-amber-400 mt-0.5"><i class="fa-solid fa-temperature-half"></i></div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-200">Surface Temperature Readings</h4>
+                                <p class="text-[11px] text-gray-400">Case temperatures mapped using mid-cell type K thermocouples to systematically capture electrochemical exothermic dynamics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // Chart configuration global settings for a sleek dark aesthetic
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+        Chart.defaults.plugins.legend.labels.boxWidth = 8;
+
+        // 1. Capacity Fade Graph
+        const cycles = Array.from({length: 13}, (_, i) => i * 100);
+        const capacityAh = [2.85, 2.82, 2.78, 2.73, 2.68, 2.61, 2.55, 2.49, 2.43, 2.38, 2.32, 2.28, 2.24];
+        
+        new Chart(document.getElementById('capacityFadeChart'), {
+            type: 'line',
+            data: {
+                labels: cycles,
+                datasets: [{
+                    label: 'Discharge Capacity (Ah)',
+                    data: capacityAh,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#10b981'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { title: { display: true, text: 'Cycle Number', color: '#6b7280' }, grid: { color: '#1f2937' } },
+                    y: { title: { display: true, text: 'Capacity (Ah)', color: '#6b7280' }, min: 2.0, max: 3.0, grid: { color: '#1f2937' } }
+                }
+            }
+        });
+
+        // 2. Voltage Profile Graph
+        const socTicks = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 0];
+        const v1C = [4.20, 4.05, 3.94, 3.87, 3.81, 3.76, 3.71, 3.66, 3.59, 3.45, 3.20, 2.50];
+        const v2C = [4.15, 3.96, 3.85, 3.76, 3.70, 3.64, 3.58, 3.51, 3.42, 3.25, 2.95, 2.45];
+
+        new Chart(document.getElementById('voltageProfileChart'), {
+            type: 'line',
+            data: {
+                labels: socTicks,
+                datasets: [
+                    {
+                        label: '0.5C Discharge Rate',
+                        data: v1C,
+                        borderColor: '#3b82f6',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        tension: 0.2
+                    },
+                    {
+                        label: '2.0C Discharge Rate',
+                        data: v2C,
+                        borderColor: '#f59e0b',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        tension: 0.2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { reverse: true, title: { display: true, text: 'State of Charge (% SOC)', color: '#6b7280' }, grid: { color: '#1f2937' } },
+                    y: { title: { display: true, text: 'Terminal Voltage (V)', color: '#6b7280' }, min: 2.0, max: 4.4, grid: { color: '#1f2937' } }
+                }
+            }
+        });
+
+        // 3. Thermal Impact Chart
+        new Chart(document.getElementById('thermalImpactChart'), {
+            type: 'bar',
+            data: {
+                labels: ['-20°C', '-10°C', '0°C', '25°C (Optimal)', '45°C'],
+                datasets: [{
+                    label: 'Available Energy Capacity (%)',
+                    data: [58, 72, 85, 100, 103],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.5)',
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(45, 212, 191, 0.6)',
+                        'rgba(16, 185, 129, 0.7)',
+                        'rgba(239, 68, 68, 0.6)'
+                    ],
+                    borderColor: [
+                        '#3b82f6', '#3b82f6', '#2dd4bf', '#10b981', '#ef4444'
+                    ],
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { title: { display: true, text: 'Retention Efficiency (%)', color: '#6b7280' }, max: 120, grid: { color: '#1f2937' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
